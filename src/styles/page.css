@@ -1,0 +1,398 @@
+.band {
+  width: 100%;
+}
+
+.band-white {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.band-subtle {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.band-obsidian {
+  background: var(--bg-obsidian);
+  color: var(--ink-inverse);
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+/* Hero */
+.hero-band {
+  padding-top: clamp(32px, 6vh, 64px);
+  padding-bottom: clamp(48px, 8vh, 80px);
+  overflow-x: clip;
+}
+
+.hero {
+  --portrait-width: min(27vw, 370px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* The chest and the shoulders fade out, so the photo has no hard edge. */
+.hero-portrait {
+  display: block;
+  flex: none;
+  width: var(--portrait-width);
+  height: auto;
+  /* The shoulder fades out before the edge of the file. This puts what is
+     visible, not the file, on the right margin. */
+  margin-right: calc(var(--portrait-width) * -0.18);
+  mask-image:
+    linear-gradient(
+      to bottom,
+      #000 74%,
+      rgb(0 0 0 / 82%) 81%,
+      rgb(0 0 0 / 45%) 89%,
+      rgb(0 0 0 / 14%) 95%,
+      transparent
+    ),
+    linear-gradient(
+      to right,
+      transparent,
+      #000 26%,
+      #000 74%,
+      transparent
+    );
+  mask-composite: intersect;
+}
+
+main h1 {
+  font-size: min(11vw, 152px);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+main h2 {
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+/* Work */
+.work-band {
+  scroll-margin-top: 0;
+  padding-top: clamp(56px, 8vh, 96px);
+  padding-bottom: clamp(72px, 11vh, 128px);
+}
+
+.work-title {
+  margin-bottom: clamp(32px, 5vh, 52px);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* The right column sits lower. The same offset separates the rows. */
+  --column-offset: clamp(72px, 8vw, 120px);
+  gap: 0 clamp(24px, 4vw, 56px);
+}
+
+.project-item:nth-child(even) {
+  margin-top: var(--column-offset);
+}
+
+.project-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-stage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  padding: 0;
+  background: var(--bg);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.045);
+  transition: transform var(--spring-spatial-dur) var(--spring-spatial);
+}
+
+.project-stage:active {
+  transform: scale(0.988);
+}
+
+.stage-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform var(--spring-expressive-dur) var(--spring-expressive);
+}
+
+.project-stage:hover .stage-inner {
+  transform: scale(1.018);
+}
+
+.project-meta {
+  padding: 20px 4px 0;
+}
+
+.project-domain {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.project-meta h3 {
+  margin-top: 4px;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.project-title-button {
+  text-align: left;
+  padding: 0;
+  color: var(--ink);
+}
+
+.project-summary {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+/* About */
+.about-band {
+  padding-top: clamp(72px, 11vh, 128px);
+  padding-bottom: clamp(72px, 11vh, 128px);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 6vw, 84px);
+  align-items: start;
+}
+
+.about-intro-col {
+  position: sticky;
+  top: 40px;
+}
+
+.about-headline {
+  margin-top: 18px;
+  font-size: clamp(20px, 1.9vw, 24px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+.about-bio {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 42ch;
+}
+
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.entry-item {
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.entry-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.entry-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+.entry-top strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.entry-period {
+  font-size: 13.5px;
+  color: var(--ink-tertiary);
+}
+
+.entry-role {
+  margin-top: 2px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.entry-desc {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.tech-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tech-group h4,
+.other-grid h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 10px;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.other-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.plain-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+/* Contact (Obsidian closing chapter) */
+.contact-band {
+  padding-top: clamp(72px, 11vh, 128px);
+  padding-bottom: 120px;
+}
+
+.contact-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 48px;
+  padding-bottom: clamp(48px, 8vh, 80px);
+}
+
+.contact-copy {
+  max-width: 46ch;
+}
+
+.contact-copy h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: -0.04em;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Both labels share one cell, so the button keeps its width. */
+.email-label {
+  display: grid;
+  justify-items: center;
+}
+
+.email-label span {
+  grid-area: 1 / 1;
+  transition: opacity var(--spring-effects-dur) var(--spring-effects);
+}
+
+.email-label span[aria-hidden="true"] {
+  opacity: 0;
+}
+
+.site-footer {
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline-inverse);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 13.5px;
+  color: var(--ink-inverse-secondary);
+}
+
+.site-footer a:hover {
+  color: var(--ink-inverse);
+}
+
+@media (max-width: 680px) {
+  .hero {
+    --portrait-width: 40vw;
+  }
+
+  main h1 {
+    font-size: 14vw;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+
+  .project-item:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-intro-col {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .other-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,77 @@
+.disclosure {
+  border-top: 1px solid var(--hairline);
+}
+
+.disclosure:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.disclosure-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+  text-align: left;
+  transition: opacity var(--spring-effects-dur) var(--spring-effects);
+}
+
+.trigger-title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.trigger-icon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  color: var(--ink-secondary);
+  transition:
+    transform var(--spring-expressive-dur) var(--spring-expressive),
+    color var(--spring-effects-dur) var(--spring-effects),
+    background-color var(--spring-effects-dur) var(--spring-effects);
+}
+
+.disclosure-trigger:hover .trigger-icon {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.trigger-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.disclosure.is-open .trigger-icon {
+  transform: rotate(45deg);
+  color: var(--ink);
+}
+
+.disclosure-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--spring-spatial-dur) var(--spring-spatial),
+    visibility var(--spring-spatial-dur);
+}
+
+.disclosure.is-open .disclosure-body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.disclosure-inner {
+  overflow: hidden;
+}
+
+.disclosure-content {
+  padding: 0 0 28px;
+}
